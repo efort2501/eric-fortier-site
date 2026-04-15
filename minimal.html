@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Eric Fortier &mdash; PhD Candidate in Economics</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Source+Sans+3:ital,wght@0,300;0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      background: #faf9f6;
+      color: #1a1a1a;
+      font-family: 'Source Sans 3', 'Source Sans Pro', -apple-system, sans-serif;
+      font-size: 17px;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 650px;
+      margin: 0 auto;
+      padding: 3.5rem 1.5rem 4rem;
+    }
+
+    /* Header */
+    header { margin-bottom: 2.2rem; }
+
+    h1 {
+      font-family: 'EB Garamond', 'Georgia', serif;
+      font-weight: 700;
+      font-size: 2.4rem;
+      letter-spacing: 0.01em;
+      color: #111;
+      margin-bottom: 0.15rem;
+    }
+
+    .subtitle {
+      font-size: 1.05rem;
+      color: #555;
+      margin-bottom: 0.8rem;
+    }
+
+    .links {
+      font-size: 0.92rem;
+      color: #555;
+      margin-bottom: 0.3rem;
+    }
+
+    .links a {
+      color: #2a5a8a;
+      text-decoration: none;
+      border-bottom: 1px solid transparent;
+      transition: border-color 0.15s;
+    }
+
+    .links a:hover {
+      border-bottom-color: #2a5a8a;
+    }
+
+    .links .sep {
+      margin: 0 0.35em;
+      color: #bbb;
+    }
+
+    .cv-link {
+      display: inline-block;
+      margin-top: 0.5rem;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: #2a5a8a;
+      text-decoration: none;
+      border-bottom: 1px solid #2a5a8a;
+    }
+
+    .cv-link:hover {
+      color: #1a3d5c;
+      border-bottom-color: #1a3d5c;
+    }
+
+    /* Sections */
+    section {
+      margin-bottom: 2.2rem;
+    }
+
+    h2 {
+      font-family: 'EB Garamond', 'Georgia', serif;
+      font-weight: 600;
+      font-size: 1.45rem;
+      color: #111;
+      margin-bottom: 0.8rem;
+      padding-bottom: 0.3rem;
+      border-bottom: 1px solid #ddd;
+    }
+
+    p { margin-bottom: 0.8rem; }
+
+    .fields {
+      font-size: 0.95rem;
+      color: #444;
+      margin-bottom: 0.25rem;
+    }
+
+    .fields strong {
+      font-weight: 600;
+      color: #333;
+    }
+
+    /* Paper */
+    .paper { margin-bottom: 1.4rem; }
+
+    .paper-label {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: #fff;
+      background: #8b2332;
+      padding: 0.15em 0.55em;
+      border-radius: 3px;
+      margin-bottom: 0.45rem;
+    }
+
+    .paper-title {
+      font-family: 'EB Garamond', 'Georgia', serif;
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: #111;
+      margin-bottom: 0.3rem;
+    }
+
+    .paper-meta {
+      font-size: 0.88rem;
+      color: #777;
+      margin-bottom: 0.4rem;
+    }
+
+    .paper-abstract {
+      font-size: 0.95rem;
+      color: #333;
+      line-height: 1.65;
+      margin-bottom: 0.4rem;
+    }
+
+    .paper-link {
+      font-size: 0.9rem;
+    }
+
+    .paper-link a {
+      color: #2a5a8a;
+      text-decoration: none;
+      border-bottom: 1px solid transparent;
+    }
+
+    .paper-link a:hover {
+      border-bottom-color: #2a5a8a;
+    }
+
+    /* CV entries */
+    .entry {
+      display: flex;
+      gap: 1rem;
+      margin-bottom: 0.7rem;
+      font-size: 0.97rem;
+      line-height: 1.55;
+    }
+
+    .entry-year {
+      flex-shrink: 0;
+      width: 105px;
+      color: #777;
+      font-size: 0.92rem;
+    }
+
+    .entry-detail {
+      flex: 1;
+      color: #222;
+    }
+
+    .entry-detail .org {
+      color: #555;
+    }
+
+    /* Contact */
+    .contact-info {
+      font-size: 0.95rem;
+      line-height: 1.8;
+      color: #333;
+    }
+
+    .contact-info a {
+      color: #2a5a8a;
+      text-decoration: none;
+      border-bottom: 1px solid transparent;
+    }
+
+    .contact-info a:hover {
+      border-bottom-color: #2a5a8a;
+    }
+
+    /* Mobile */
+    @media (max-width: 600px) {
+      .container { padding: 2rem 1.2rem 3rem; }
+      h1 { font-size: 1.9rem; }
+      h2 { font-size: 1.3rem; }
+      body { font-size: 16px; }
+
+      .entry {
+        flex-direction: column;
+        gap: 0.1rem;
+        margin-bottom: 1rem;
+      }
+
+      .entry-year {
+        width: auto;
+        font-weight: 600;
+        color: #555;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <!-- Header -->
+    <header>
+      <h1>Eric Fortier</h1>
+      <div class="subtitle">PhD Candidate in Economics | Simon Fraser University</div>
+      <div class="links">
+        <a href="mailto:emf2@sfu.ca">emf2@sfu.ca</a>
+        <span class="sep">&middot;</span>
+        <a href="https://scholar.google.com/" target="_blank" rel="noopener">Google Scholar</a>
+        <span class="sep">&middot;</span>
+        <a href="https://ideas.repec.org/" target="_blank" rel="noopener">RePEc</a>
+        <span class="sep">&middot;</span>
+        <a href="https://ssrn.com/" target="_blank" rel="noopener">SSRN</a>
+        <span class="sep">&middot;</span>
+        <a href="https://linkedin.com/" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+      <a href="#" class="cv-link">Download CV &darr;</a>
+    </header>
+
+    <!-- About -->
+    <section>
+      <p>I am a PhD candidate in the Department of Economics at Simon Fraser University. My research focuses on applied macroeconomics and monetary policy, with a particular emphasis on local projections, impulse response estimation, and the transmission channels through which Bank of Canada decisions propagate into the real economy.</p>
+      <p class="fields"><strong>Fields:</strong> Applied Macroeconomics, Monetary Policy, Econometric Time Series</p>
+      <p class="fields"><strong>Languages:</strong> English (Fluent), French (Native)</p>
+    </section>
+
+    <!-- Research -->
+    <section>
+      <h2>Research</h2>
+      <div class="paper">
+        <div class="paper-label">Job Market Paper</div>
+        <div class="paper-title">Specification Choice in Local Projections: Evidence from Monetary Policy Shocks</div>
+        <div class="paper-meta">SFU Discussion Paper dp26-01 &middot; January 2026</div>
+        <p class="paper-abstract">Investigates how methodological choices affect impulse response estimation when analyzing monetary policy shocks. Using U.S. monthly data spanning 1983&ndash;2007 and shock series from Aruoba and Drechsel (2024), the paper compares levels versus long-differences specifications across multiple control variable sets and lag configurations. The long-differences specification produces distorted long-term dynamics, while the levels specification, paired with a robust control set, generates well-behaved responses.</p>
+        <div class="paper-link"><a href="https://ideas.repec.org/p/sfu/sfudps/dp26-01.html" target="_blank" rel="noopener">View on RePEc &rarr;</a></div>
+      </div>
+    </section>
+
+    <!-- Education -->
+    <section>
+      <h2>Education</h2>
+      <div class="entry">
+        <div class="entry-year">2021&ndash;present</div>
+        <div class="entry-detail">PhD in Economics, <span class="org">Simon Fraser University</span></div>
+      </div>
+      <div class="entry">
+        <div class="entry-year">2020&ndash;2021</div>
+        <div class="entry-detail">MA in Economics, <span class="org">Simon Fraser University</span></div>
+      </div>
+      <div class="entry">
+        <div class="entry-year">2018</div>
+        <div class="entry-detail">Honours BSocSc in Economics, <span class="org">University of Ottawa</span></div>
+      </div>
+      <div class="entry">
+        <div class="entry-year">2017</div>
+        <div class="entry-detail">Entrepreneurship in China, <span class="org">Zhejiang University</span></div>
+      </div>
+    </section>
+
+    <!-- Experience -->
+    <section>
+      <h2>Experience</h2>
+      <div class="entry">
+        <div class="entry-year">2024&ndash;present</div>
+        <div class="entry-detail">Research Assistant to Prof. Luba Petersen, <span class="org">SFU Experimental Economics Lab</span></div>
+      </div>
+      <div class="entry">
+        <div class="entry-year">2023</div>
+        <div class="entry-detail">Research Assistant to Prof. Minjie Deng, <span class="org">Simon Fraser University</span></div>
+      </div>
+      <div class="entry">
+        <div class="entry-year">2020&ndash;present</div>
+        <div class="entry-detail">Teaching Assistant, <span class="org">Department of Economics, Simon Fraser University</span></div>
+      </div>
+      <div class="entry">
+        <div class="entry-year">2018&ndash;2020</div>
+        <div class="entry-detail">Business Analyst, <span class="org">3LOG Systems</span></div>
+      </div>
+      <div class="entry">
+        <div class="entry-year">2018</div>
+        <div class="entry-detail">Business Analyst, <span class="org">Public Services &amp; Procurement Canada</span></div>
+      </div>
+    </section>
+
+    <!-- Awards & Funding -->
+    <section>
+      <h2>Awards &amp; Funding</h2>
+      <div class="entry">
+        <div class="entry-year">2024&ndash;2025</div>
+        <div class="entry-detail">SSHRC Doctoral Fellowship</div>
+      </div>
+      <div class="entry">
+        <div class="entry-year">2022</div>
+        <div class="entry-detail">James Dean Award, Best ECON 900 Paper</div>
+      </div>
+      <div class="entry">
+        <div class="entry-year">2020, 2021, 2022</div>
+        <div class="entry-detail">BC Graduate Scholarship</div>
+      </div>
+      <div class="entry">
+        <div class="entry-year">2020, 2021</div>
+        <div class="entry-detail">Dean's Graduate Fellowship</div>
+      </div>
+      <div class="entry">
+        <div class="entry-year">2017, 2018</div>
+        <div class="entry-detail">Dean's Honour List, <span class="org">University of Ottawa</span></div>
+      </div>
+      <div class="entry">
+        <div class="entry-year">2016, 2017</div>
+        <div class="entry-detail">Merit Scholarship, <span class="org">University of Ottawa</span></div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section>
+      <h2>Contact</h2>
+      <div class="contact-info">
+        <a href="mailto:emf2@sfu.ca">emf2@sfu.ca</a><br>
+        Department of Economics<br>
+        Simon Fraser University<br>
+        8888 University Drive<br>
+        Burnaby, BC V5A 1S6, Canada
+      </div>
+    </section>
+
+  </div>
+</body>
+</html>

@@ -1,0 +1,1484 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Eric Fortier — PhD Candidate, Simon Fraser University</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,500&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #0a0f1a;
+      --parchment: #f4f1eb;
+      --warm-grey: #d6d0c4;
+      --accent: #8b3a2a;
+      --accent-light: #c4705f;
+      --muted: #6b6560;
+      --highlight: #e8c87a;
+      --serif: 'Cormorant Garamond', Georgia, serif;
+      --sans: 'DM Sans', system-ui, sans-serif;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
+    body {
+      background: var(--parchment);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-weight: 400;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    /* --- Grain overlay --- */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      pointer-events: none;
+      opacity: 0.03;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+      background-repeat: repeat;
+      background-size: 256px 256px;
+    }
+
+    /* --- Navigation --- */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      padding: 1.5rem 3rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      backdrop-filter: blur(12px);
+      background: rgba(244, 241, 235, 0.85);
+      border-bottom: 1px solid rgba(10, 15, 26, 0.06);
+      transition: all 0.4s ease;
+    }
+
+    nav.scrolled {
+      padding: 1rem 3rem;
+      background: rgba(244, 241, 235, 0.95);
+    }
+
+    .nav-name {
+      font-family: var(--serif);
+      font-size: 1.15rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      color: var(--ink);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2.5rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-family: var(--sans);
+      font-size: 0.8rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+      text-decoration: none;
+      position: relative;
+      transition: color 0.3s ease;
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 0;
+      height: 1.5px;
+      background: var(--accent);
+      transition: width 0.3s ease;
+    }
+
+    .nav-links a:hover { color: var(--ink); }
+    .nav-links a:hover::after { width: 100%; }
+
+    /* --- Hero --- */
+    .hero {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      padding: 0 3rem;
+      position: relative;
+    }
+
+    .hero-left {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding-right: 4rem;
+      animation: fadeSlideUp 1s ease 0.2s both;
+    }
+
+    .hero-label {
+      font-family: var(--sans);
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 2rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .hero-label::before {
+      content: '';
+      display: block;
+      width: 40px;
+      height: 1.5px;
+      background: var(--accent);
+    }
+
+    .hero-title {
+      font-family: var(--serif);
+      font-size: clamp(3.2rem, 6vw, 5.5rem);
+      font-weight: 300;
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+      margin-bottom: 2rem;
+    }
+
+    .hero-title em {
+      font-style: italic;
+      font-weight: 400;
+      color: var(--accent);
+    }
+
+    .hero-subtitle {
+      font-family: var(--sans);
+      font-size: 1.05rem;
+      line-height: 1.8;
+      color: var(--muted);
+      max-width: 480px;
+      margin-bottom: 2.5rem;
+    }
+
+    .hero-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-family: var(--sans);
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--ink);
+      text-decoration: none;
+      padding: 1rem 0;
+      border-bottom: 2px solid var(--ink);
+      transition: all 0.3s ease;
+      width: fit-content;
+    }
+
+    .hero-cta:hover {
+      gap: 1.25rem;
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .hero-cta svg {
+      width: 18px;
+      height: 18px;
+      transition: transform 0.3s ease;
+    }
+
+    .hero-cta:hover svg { transform: translateX(4px); }
+
+    .hero-right {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      animation: fadeSlideUp 1s ease 0.5s both;
+    }
+
+    .hero-visual {
+      width: 100%;
+      max-width: 500px;
+      aspect-ratio: 3 / 4;
+      background: linear-gradient(145deg, #1a2332, #0a0f1a);
+      border-radius: 4px;
+      position: relative;
+      overflow: hidden;
+      box-shadow:
+        0 40px 80px rgba(10, 15, 26, 0.15),
+        0 20px 40px rgba(10, 15, 26, 0.1);
+    }
+
+    .hero-visual::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        repeating-linear-gradient(
+          0deg,
+          transparent,
+          transparent 30px,
+          rgba(232, 200, 122, 0.04) 30px,
+          rgba(232, 200, 122, 0.04) 31px
+        ),
+        repeating-linear-gradient(
+          90deg,
+          transparent,
+          transparent 30px,
+          rgba(232, 200, 122, 0.04) 30px,
+          rgba(232, 200, 122, 0.04) 31px
+        );
+    }
+
+    .hero-visual-content {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 2.5rem;
+    }
+
+    .graph-lines {
+      position: absolute;
+      top: 2rem;
+      left: 2rem;
+      right: 2rem;
+      bottom: 8rem;
+    }
+
+    .graph-lines svg {
+      width: 100%;
+      height: 100%;
+    }
+
+    .visual-caption {
+      font-family: var(--serif);
+      font-size: 1rem;
+      color: rgba(244, 241, 235, 0.5);
+      font-style: italic;
+    }
+
+    .visual-number {
+      font-family: var(--serif);
+      font-size: 5rem;
+      font-weight: 300;
+      color: rgba(232, 200, 122, 0.12);
+      line-height: 1;
+      position: absolute;
+      top: 1.5rem;
+      right: 2rem;
+    }
+
+    /* --- Decorative corner marks --- */
+    .corner-mark {
+      position: absolute;
+      width: 30px;
+      height: 30px;
+      border-color: var(--warm-grey);
+      border-style: solid;
+      opacity: 0.5;
+    }
+    .corner-mark.tl { top: 1.5rem; left: 1.5rem; border-width: 1px 0 0 1px; }
+    .corner-mark.tr { top: 1.5rem; right: 1.5rem; border-width: 1px 1px 0 0; }
+    .corner-mark.bl { bottom: 1.5rem; left: 1.5rem; border-width: 0 0 1px 1px; }
+    .corner-mark.br { bottom: 1.5rem; right: 1.5rem; border-width: 0 1px 1px 0; }
+
+    /* --- Section base --- */
+    section {
+      padding: 8rem 3rem;
+      position: relative;
+    }
+
+    .section-label {
+      font-family: var(--sans);
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .section-label::before {
+      content: '';
+      display: block;
+      width: 40px;
+      height: 1.5px;
+      background: var(--accent);
+    }
+
+    .section-title {
+      font-family: var(--serif);
+      font-size: clamp(2.2rem, 4vw, 3.5rem);
+      font-weight: 300;
+      line-height: 1.15;
+      margin-bottom: 3rem;
+      max-width: 700px;
+    }
+
+    /* --- About --- */
+    .about {
+      background: var(--ink);
+      color: var(--parchment);
+    }
+
+    .about .section-label { color: var(--highlight); }
+    .about .section-label::before { background: var(--highlight); }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6rem;
+      margin-top: 3rem;
+    }
+
+    .about-text {
+      font-size: 1.05rem;
+      line-height: 1.9;
+      color: rgba(244, 241, 235, 0.7);
+    }
+
+    .about-text p + p { margin-top: 1.5rem; }
+
+    .about-details {
+      display: flex;
+      flex-direction: column;
+      gap: 2.5rem;
+      padding-top: 0.5rem;
+    }
+
+    .detail-item {
+      border-left: 2px solid rgba(232, 200, 122, 0.2);
+      padding-left: 1.5rem;
+    }
+
+    .detail-label {
+      font-family: var(--sans);
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--highlight);
+      margin-bottom: 0.5rem;
+    }
+
+    .detail-value {
+      font-family: var(--serif);
+      font-size: 1.2rem;
+      font-weight: 400;
+      color: var(--parchment);
+      line-height: 1.5;
+    }
+
+    /* --- Research --- */
+    .research-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+      margin-top: 2rem;
+    }
+
+    .research-card {
+      background: white;
+      padding: 2.5rem;
+      border-radius: 3px;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.4s ease, box-shadow 0.4s ease;
+      box-shadow: 0 2px 20px rgba(10, 15, 26, 0.04);
+    }
+
+    .research-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 40px rgba(10, 15, 26, 0.1);
+    }
+
+    .research-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--accent), var(--highlight));
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.4s ease;
+    }
+
+    .research-card:hover::before { transform: scaleX(1); }
+
+    .research-number {
+      font-family: var(--serif);
+      font-size: 3.5rem;
+      font-weight: 300;
+      color: rgba(10, 15, 26, 0.06);
+      line-height: 1;
+      margin-bottom: 1rem;
+    }
+
+    .research-card h3 {
+      font-family: var(--serif);
+      font-size: 1.5rem;
+      font-weight: 500;
+      margin-bottom: 1rem;
+      line-height: 1.3;
+    }
+
+    .research-card p {
+      font-size: 0.95rem;
+      color: var(--muted);
+      line-height: 1.8;
+    }
+
+    .research-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 1.5rem;
+    }
+
+    .research-tag {
+      font-size: 0.7rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 0.35rem 0.75rem;
+      border: 1px solid var(--warm-grey);
+      border-radius: 2px;
+      color: var(--muted);
+    }
+
+    /* --- Teaching --- */
+    .teaching {
+      background: white;
+    }
+
+    .teaching-list {
+      margin-top: 2rem;
+      max-width: 800px;
+    }
+
+    .teaching-item {
+      display: grid;
+      grid-template-columns: 120px 1fr auto;
+      gap: 2rem;
+      align-items: baseline;
+      padding: 1.5rem 0;
+      border-bottom: 1px solid rgba(10, 15, 26, 0.08);
+      transition: all 0.3s ease;
+    }
+
+    .teaching-item:hover {
+      padding-left: 1rem;
+    }
+
+    .teaching-year {
+      font-family: var(--serif);
+      font-size: 1rem;
+      color: var(--muted);
+      font-style: italic;
+    }
+
+    .teaching-course {
+      font-family: var(--serif);
+      font-size: 1.15rem;
+      font-weight: 500;
+    }
+
+    .teaching-role {
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    /* --- Contact --- */
+    .contact {
+      background: var(--ink);
+      color: var(--parchment);
+      text-align: center;
+      padding: 10rem 3rem;
+    }
+
+    .contact .section-label {
+      justify-content: center;
+      color: var(--highlight);
+    }
+
+    .contact .section-label::before { background: var(--highlight); }
+
+    .contact .section-title {
+      margin-left: auto;
+      margin-right: auto;
+      max-width: 600px;
+    }
+
+    .contact-email {
+      font-family: var(--serif);
+      font-size: clamp(1.3rem, 2.5vw, 2rem);
+      font-weight: 400;
+      color: var(--highlight);
+      text-decoration: none;
+      position: relative;
+      display: inline-block;
+      transition: opacity 0.3s ease;
+    }
+
+    .contact-email:hover { opacity: 0.7; }
+
+    .contact-links {
+      display: flex;
+      justify-content: center;
+      gap: 3rem;
+      margin-top: 3rem;
+    }
+
+    .contact-links a {
+      font-family: var(--sans);
+      font-size: 0.8rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: rgba(244, 241, 235, 0.5);
+      text-decoration: none;
+      transition: color 0.3s ease;
+    }
+
+    .contact-links a:hover { color: var(--parchment); }
+
+    /* --- Footer --- */
+    footer {
+      background: var(--ink);
+      border-top: 1px solid rgba(244, 241, 235, 0.08);
+      padding: 2rem 3rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    footer span {
+      font-size: 0.75rem;
+      color: rgba(244, 241, 235, 0.3);
+      letter-spacing: 0.05em;
+    }
+
+    /* --- Economy Dashboard --- */
+    .economy {
+      background: var(--ink);
+      color: var(--parchment);
+    }
+
+    .economy .section-label { color: var(--highlight); }
+    .economy .section-label::before { background: var(--highlight); }
+
+    .economy-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+      margin-top: 2rem;
+    }
+
+    .economy-card {
+      background: rgba(244, 241, 235, 0.04);
+      padding: 2rem;
+      border-radius: 3px;
+      border: 1px solid rgba(244, 241, 235, 0.08);
+      transition: transform 0.4s ease, box-shadow 0.4s ease;
+    }
+
+    .economy-card:hover {
+      transform: translateY(-3px);
+      background: rgba(244, 241, 235, 0.06);
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
+    }
+
+    .economy-card h3 {
+      font-family: var(--serif);
+      font-size: 1.15rem;
+      font-weight: 500;
+      color: var(--parchment);
+      margin-bottom: 0.5rem;
+    }
+
+    .economy-card-header {
+      margin-bottom: 0.5rem;
+    }
+
+    .economy-latest-value {
+      font-family: var(--serif);
+      font-size: 2.5rem;
+      font-weight: 300;
+      color: var(--highlight);
+      line-height: 1.2;
+    }
+
+    .economy-latest-label {
+      font-family: var(--sans);
+      font-size: 0.7rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(244, 241, 235, 0.4);
+    }
+
+    .economy-chart-wrap {
+      position: relative;
+      height: 200px;
+      margin-top: 1rem;
+    }
+
+    .economy-source {
+      font-family: var(--sans);
+      font-size: 0.65rem;
+      color: rgba(244, 241, 235, 0.25);
+      margin-top: 0.75rem;
+    }
+
+    /* --- Animations --- */
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Stagger children */
+    .stagger > .reveal:nth-child(1) { transition-delay: 0s; }
+    .stagger > .reveal:nth-child(2) { transition-delay: 0.12s; }
+    .stagger > .reveal:nth-child(3) { transition-delay: 0.24s; }
+    .stagger > .reveal:nth-child(4) { transition-delay: 0.36s; }
+    .stagger > .reveal:nth-child(5) { transition-delay: 0.48s; }
+    .stagger > .reveal:nth-child(6) { transition-delay: 0.6s; }
+    .stagger > .reveal:nth-child(7) { transition-delay: 0.72s; }
+    .stagger > .reveal:nth-child(8) { transition-delay: 0.84s; }
+
+    /* --- Responsive --- */
+    @media (max-width: 900px) {
+      nav { padding: 1rem 1.5rem; }
+      .nav-links { gap: 1.5rem; }
+      section { padding: 5rem 1.5rem; }
+      .hero {
+        grid-template-columns: 1fr;
+        padding: 0 1.5rem;
+        min-height: auto;
+        padding-top: 8rem;
+        padding-bottom: 4rem;
+      }
+      .hero-left { padding-right: 0; margin-bottom: 3rem; }
+      .hero-right { max-height: 400px; }
+      .hero-visual { max-width: 100%; aspect-ratio: 4 / 3; }
+      .about-grid { grid-template-columns: 1fr; gap: 3rem; }
+      .research-grid { grid-template-columns: 1fr; }
+      .economy-grid { grid-template-columns: 1fr; }
+      .teaching-item { grid-template-columns: 1fr; gap: 0.25rem; }
+      .contact { padding: 6rem 1.5rem; }
+    }
+
+    @media (max-width: 600px) {
+      .nav-links { display: none; }
+      .hero-title { font-size: 2.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav>
+    <div class="nav-name">Eric Fortier</div>
+    <ul class="nav-links">
+      <li><a href="#research">Research</a></li>
+      <li><a href="#education">Education</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#economy">Economy</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-left">
+      <div class="hero-label">Simon Fraser University</div>
+      <h1 class="hero-title">
+        Eric<br>
+        Fortier<em>.</em>
+      </h1>
+      <p class="hero-subtitle">
+        PhD Candidate in Economics studying applied macroeconomics and monetary policy, with a focus on local projections, impulse response estimation, and the transmission channels of monetary policy.
+      </p>
+      <a href="#research" class="hero-cta">
+        Explore my research
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+        </svg>
+      </a>
+    </div>
+  </section>
+
+  <!-- Research -->
+  <section class="research" id="research">
+    <div class="section-label reveal">Research</div>
+    <h2 class="section-title reveal">Working papers &<br>research interests.</h2>
+
+    <!-- Featured working paper -->
+    <div class="reveal" style="margin-bottom: 3rem;">
+      <div style="background: var(--ink); padding: 3rem; border-radius: 4px; position: relative; overflow: hidden;">
+        <div style="position: absolute; top: 1.5rem; right: 2rem; font-family: var(--serif); font-size: 5rem; font-weight: 300; color: rgba(232,200,122,0.08); line-height: 1;">LP</div>
+        <div style="font-family: var(--sans); font-size: 0.65rem; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: var(--highlight); margin-bottom: 1rem; display: flex; align-items: center; gap: 0.75rem;">
+          <span style="display: block; width: 25px; height: 1.5px; background: var(--highlight);"></span>
+          Working Paper &middot; Draft Under Revision
+        </div>
+        <h3 style="font-family: var(--serif); font-size: clamp(1.5rem, 2.5vw, 2rem); font-weight: 400; color: var(--parchment); line-height: 1.3; margin-bottom: 1rem; max-width: 700px;">
+          Specification Choice in Local Projections: Evidence from Monetary Policy Shocks
+        </h3>
+        <p style="font-family: var(--sans); font-size: 0.95rem; color: rgba(244,241,235,0.6); line-height: 1.8; max-width: 700px; margin-bottom: 1.5rem;">
+          Investigates how methodological choices affect impulse response estimation when analyzing monetary policy shocks. Using U.S. monthly data spanning 1983&ndash;2007 and shock series from Aruoba and Drechsel (2024), the paper compares levels versus long-differences specifications across multiple control variable sets and lag configurations. The long-differences specification produces distorted long-term dynamics, while the levels specification, paired with a robust control set, generates well-behaved responses.
+        </p>
+        <div style="display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.5rem;">
+          <span style="font-size: 0.65rem; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; padding: 0.35rem 0.75rem; border: 1px solid rgba(232,200,122,0.25); border-radius: 2px; color: var(--highlight);">Local Projections</span>
+          <span style="font-size: 0.65rem; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; padding: 0.35rem 0.75rem; border: 1px solid rgba(232,200,122,0.25); border-radius: 2px; color: var(--highlight);">Monetary Shocks</span>
+          <span style="font-size: 0.65rem; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; padding: 0.35rem 0.75rem; border: 1px solid rgba(232,200,122,0.25); border-radius: 2px; color: var(--highlight);">Impulse Responses</span>
+          <span style="font-size: 0.65rem; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; padding: 0.35rem 0.75rem; border: 1px solid rgba(232,200,122,0.25); border-radius: 2px; color: var(--highlight);">Econometric Time Series</span>
+        </div>
+        <div style="display: flex; align-items: center; gap: 2rem;">
+          <a href="https://ideas.repec.org/p/sfu/sfudps/dp26-01.html" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; gap: 0.5rem; font-family: var(--sans); font-size: 0.8rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--highlight); text-decoration: none; border-bottom: 1.5px solid var(--highlight); padding-bottom: 0.25rem; transition: opacity 0.3s ease;">
+            View on RePEc
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6M15 3h6v6M10 14L21 3"/></svg>
+          </a>
+          <span style="font-family: var(--sans); font-size: 0.75rem; color: rgba(244,241,235,0.35);">SFU Discussion Paper dp26-01 &middot; January 2026</span>
+        </div>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- Education -->
+  <section class="teaching" id="education">
+    <div class="section-label reveal">Education</div>
+    <h2 class="section-title reveal">Academic background.</h2>
+    <div class="teaching-list stagger">
+      <div class="teaching-item reveal">
+        <span class="teaching-year">2021&ndash;present</span>
+        <span class="teaching-course">PhD in Economics</span>
+        <span class="teaching-role">Simon Fraser University</span>
+      </div>
+      <div class="teaching-item reveal">
+        <span class="teaching-year">2020&ndash;2021</span>
+        <span class="teaching-course">MA in Economics</span>
+        <span class="teaching-role">Simon Fraser University</span>
+      </div>
+      <div class="teaching-item reveal">
+        <span class="teaching-year">2018</span>
+        <span class="teaching-course">Honours BSocSc in Economics</span>
+        <span class="teaching-role">University of Ottawa</span>
+      </div>
+      <div class="teaching-item reveal">
+        <span class="teaching-year">2017</span>
+        <span class="teaching-course">Entrepreneurship in China</span>
+        <span class="teaching-role">Zhejiang University</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Awards -->
+  <section class="about" id="awards">
+    <div class="section-label reveal">Awards & Funding</div>
+    <h2 class="section-title reveal" style="color: var(--parchment);">
+      Recognition &<br><em style="font-style: italic; color: var(--highlight);">scholarships</em>.
+    </h2>
+    <div class="about-grid">
+      <div class="about-details stagger">
+        <div class="detail-item reveal">
+          <div class="detail-label">SSHRC Doctoral Fellowship</div>
+          <div class="detail-value">2024&ndash;2025</div>
+        </div>
+        <div class="detail-item reveal">
+          <div class="detail-label">James Dean Award</div>
+          <div class="detail-value">Best ECON 900 Paper</div>
+        </div>
+        <div class="detail-item reveal">
+          <div class="detail-label">BC Graduate Scholarship</div>
+          <div class="detail-value">2020, 2021, 2022</div>
+        </div>
+      </div>
+      <div class="about-details stagger">
+        <div class="detail-item reveal">
+          <div class="detail-label">Dean's Graduate Fellowship</div>
+          <div class="detail-value">2020 & 2021</div>
+        </div>
+        <div class="detail-item reveal">
+          <div class="detail-label">Dean's Honour List</div>
+          <div class="detail-value">University of Ottawa, 2017 & 2018</div>
+        </div>
+        <div class="detail-item reveal">
+          <div class="detail-label">Merit Scholarships</div>
+          <div class="detail-value">University of Ottawa, 2016 & 2017</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Experience -->
+  <section id="experience" style="padding: 8rem 3rem;">
+    <div class="section-label reveal">Experience</div>
+    <h2 class="section-title reveal">Professional &<br>teaching experience.</h2>
+    <div class="teaching-list stagger" style="max-width: 800px;">
+      <div class="teaching-item reveal">
+        <span class="teaching-year">2024&ndash;present</span>
+        <span class="teaching-course">Research Assistant to Prof. Luba Petersen</span>
+        <span class="teaching-role">SFU Experimental Economics Lab</span>
+      </div>
+      <div class="teaching-item reveal">
+        <span class="teaching-year">2023</span>
+        <span class="teaching-course">Research Assistant to Prof. Minjie Deng</span>
+        <span class="teaching-role">Simon Fraser University</span>
+      </div>
+      <div class="teaching-item reveal">
+        <span class="teaching-year">2020&ndash;present</span>
+        <span class="teaching-course">Teaching Assistant, Department of Economics</span>
+        <span class="teaching-role">Simon Fraser University</span>
+      </div>
+      <div class="teaching-item reveal">
+        <span class="teaching-year">2018&ndash;2020</span>
+        <span class="teaching-course">Business Analyst</span>
+        <span class="teaching-role">3LOG Systems</span>
+      </div>
+      <div class="teaching-item reveal">
+        <span class="teaching-year">2018</span>
+        <span class="teaching-course">Business Analyst</span>
+        <span class="teaching-role">Public Services &amp; Procurement Canada</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Canadian Economy Dashboard -->
+  <section class="economy" id="economy">
+    <div class="section-label reveal">Canadian Economy</div>
+    <h2 class="section-title reveal" style="color: var(--parchment);">
+      Economy at a Glance.
+    </h2>
+    <div class="economy-grid stagger">
+      <div class="economy-card reveal">
+        <div class="economy-card-header">
+          <h3>Policy Interest Rate</h3>
+          <div class="economy-latest-value" id="rate-latest">&mdash;</div>
+          <div class="economy-latest-label" id="rate-date">Loading...</div>
+        </div>
+        <div class="economy-chart-wrap">
+          <canvas id="chart-rate"></canvas>
+        </div>
+        <div class="economy-source">Source: Bank of Canada &middot; Overnight rate target &amp; Staff Analytical Notes</div>
+      </div>
+      <div class="economy-card reveal">
+        <div class="economy-card-header">
+          <h3>CPI Inflation (Year-over-Year)</h3>
+          <div class="economy-latest-value" id="cpi-latest">&mdash;</div>
+          <div class="economy-latest-label" id="cpi-date">Loading...</div>
+        </div>
+        <div class="economy-chart-wrap">
+          <canvas id="chart-cpi"></canvas>
+        </div>
+        <div class="economy-source">Source: Statistics Canada &middot; Bank of Canada</div>
+      </div>
+      <div class="economy-card reveal">
+        <div class="economy-card-header">
+          <h3>Unemployment Rate</h3>
+          <div class="economy-latest-value" id="unemp-latest">&mdash;</div>
+          <div class="economy-latest-label" id="unemp-date">Loading...</div>
+        </div>
+        <div class="economy-chart-wrap">
+          <canvas id="chart-unemp"></canvas>
+        </div>
+        <div class="economy-source">Source: Statistics Canada &middot; Table 14-10-0287-01</div>
+      </div>
+      <div class="economy-card reveal">
+        <div class="economy-card-header">
+          <h3>Nominal GDP Growth (Quarter-over-Quarter)</h3>
+          <div class="economy-latest-value" id="gdp-latest">&mdash;</div>
+          <div class="economy-latest-label" id="gdp-date">Loading...</div>
+        </div>
+        <div class="economy-chart-wrap">
+          <canvas id="chart-gdp"></canvas>
+        </div>
+        <div class="economy-source">Source: Statistics Canada &middot; Table 36-10-0104-01</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section class="contact" id="contact">
+    <div class="section-label reveal">Contact</div>
+    <a href="mailto:emf2@sfu.ca" class="contact-email reveal">emf2@sfu.ca</a>
+    <div class="contact-links reveal">
+      <a href="#">Google Scholar</a>
+      <a href="#">SSRN</a>
+      <a href="#">LinkedIn</a>
+      <a href="#">SFU Profile</a>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <span>&copy; 2026 Eric Fortier</span>
+    <span>Simon Fraser University &middot; Burnaby, BC</span>
+  </footer>
+
+  <script>
+    // Scroll-based nav
+    const nav = document.querySelector('nav');
+    window.addEventListener('scroll', () => {
+      nav.classList.toggle('scrolled', window.scrollY > 50);
+    });
+
+    // Reveal on scroll
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.15 });
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+  </script>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4/dist/chart.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chartjs-adapter-date-fns@3/dist/chartjs-adapter-date-fns.bundle.min.js"></script>
+  <script>
+  (function() {
+    'use strict';
+
+    // Chart.js defaults to match site aesthetic
+    Chart.defaults.font.family = "'DM Sans', system-ui, sans-serif";
+    Chart.defaults.font.size = 11;
+    Chart.defaults.color = 'rgba(244, 241, 235, 0.45)';
+    Chart.defaults.plugins.legend.display = false;
+    Chart.defaults.plugins.tooltip.backgroundColor = 'rgba(10, 15, 26, 0.92)';
+    Chart.defaults.plugins.tooltip.borderColor = 'rgba(232, 200, 122, 0.2)';
+    Chart.defaults.plugins.tooltip.borderWidth = 1;
+    Chart.defaults.plugins.tooltip.padding = 10;
+    Chart.defaults.plugins.tooltip.cornerRadius = 3;
+    Chart.defaults.elements.point.radius = 0;
+    Chart.defaults.elements.point.hoverRadius = 4;
+    Chart.defaults.elements.line.tension = 0.3;
+    Chart.defaults.elements.line.borderWidth = 2;
+
+    var HIGHLIGHT = 'rgb(232, 200, 122)';
+    var ACCENT_LIGHT = 'rgb(196, 112, 95)';
+    var GRID_COLOR = 'rgba(244, 241, 235, 0.06)';
+    var CHART_START_DATE = '2015-01-01';
+    var MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+
+    function formatDate(dateStr) {
+      var d = new Date(dateStr + 'T00:00:00');
+      return MONTHS[d.getMonth()] + ' ' + d.getFullYear();
+    }
+
+    function formatQuarter(dateStr) {
+      var d = new Date(dateStr + 'T00:00:00');
+      var q = Math.floor(d.getMonth() / 3) + 1;
+      return 'Q' + q + ' ' + d.getFullYear();
+    }
+
+    // --- Data Fetching ---
+
+    function fetchPolicyRate() {
+      return fetch('https://www.bankofcanada.ca/valet/observations/V39079/json?start_date=2005-01-01')
+        .then(function(r) { return r.json(); })
+        .then(function(json) {
+          var obs = json.observations;
+          var monthly = {};
+          for (var i = 0; i < obs.length; i++) {
+            var o = obs[i];
+            var key = o.d.substring(0, 7);
+            monthly[key] = parseFloat(o.V39079.v);
+          }
+          return Object.keys(monthly).sort().map(function(k) {
+            return { date: k + '-01', value: monthly[k] };
+          });
+        });
+    }
+
+    function fetchStatCan(vectorId, latestN) {
+      return fetch('https://www150.statcan.gc.ca/t1/wds/rest/getDataFromVectorsAndLatestNPeriods', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify([{ vectorId: vectorId, latestN: latestN }])
+      })
+        .then(function(r) { return r.json(); })
+        .then(function(json) {
+          var points = json[0].object.vectorDataPoint;
+          return points.map(function(p) {
+            return { date: p.refPer, value: p.value };
+          }).sort(function(a, b) {
+            return a.date < b.date ? -1 : a.date > b.date ? 1 : 0;
+          });
+        });
+    }
+
+    function fetchBocCpi() {
+      return fetch('https://www.bankofcanada.ca/valet/observations/STATIC_TOTALCPICHANGE,CPI_TRIM,CPI_MEDIAN/json?start_date=2005-01-01')
+        .then(function(r) { return r.json(); })
+        .then(function(json) {
+          var obs = json.observations;
+          var total = [], trim = [], median = [];
+          for (var i = 0; i < obs.length; i++) {
+            var o = obs[i];
+            var date = o.d;
+            if (o.STATIC_TOTALCPICHANGE && o.STATIC_TOTALCPICHANGE.v) {
+              total.push({ date: date, value: parseFloat(o.STATIC_TOTALCPICHANGE.v) });
+            }
+            if (o.CPI_TRIM && o.CPI_TRIM.v) {
+              trim.push({ date: date, value: parseFloat(o.CPI_TRIM.v) });
+            }
+            if (o.CPI_MEDIAN && o.CPI_MEDIAN.v) {
+              median.push({ date: date, value: parseFloat(o.CPI_MEDIAN.v) });
+            }
+          }
+          return { total: total, trim: trim, median: median };
+        });
+    }
+
+    function computeYoY(data) {
+      var result = [];
+      for (var i = 12; i < data.length; i++) {
+        result.push({
+          date: data[i].date,
+          value: ((data[i].value / data[i - 12].value) - 1) * 100
+        });
+      }
+      return result;
+    }
+
+    function computeGrowth(data, lag) {
+      var result = [];
+      for (var i = lag; i < data.length; i++) {
+        result.push({
+          date: data[i].date,
+          value: ((data[i].value / data[i - lag].value) - 1) * 100
+        });
+      }
+      return result;
+    }
+
+    function monthlyToQuarterly(data) {
+      var quarters = {};
+      for (var i = 0; i < data.length; i++) {
+        var d = new Date(data[i].date + 'T00:00:00');
+        var q = Math.floor(d.getMonth() / 3);
+        var key = d.getFullYear() + '-' + String(q * 3 + 1).padStart(2, '0') + '-01';
+        if (!quarters[key]) quarters[key] = [];
+        quarters[key].push(data[i].value);
+      }
+      return Object.keys(quarters).sort().map(function(k) {
+        var vals = quarters[k];
+        var avg = vals.reduce(function(a, b) { return a + b; }, 0) / vals.length;
+        return { date: k, value: avg };
+      });
+    }
+
+    // --- Chart Rendering ---
+
+    function baseChartConfig(canvasId, data, color, yTickSuffix) {
+      return {
+        type: 'line',
+        data: {
+          datasets: [{
+            data: data.map(function(d) { return { x: d.date, y: d.value }; }),
+            borderColor: color,
+            backgroundColor: color.replace(')', ', 0.08)').replace('rgb', 'rgba'),
+            fill: true,
+            pointHoverBackgroundColor: color,
+            pointHoverBorderColor: '#0a0f1a'
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          interaction: { mode: 'index', intersect: false },
+          scales: {
+            x: {
+              type: 'time',
+              min: CHART_START_DATE,
+              time: { unit: 'year', displayFormats: { year: 'yyyy' } },
+              grid: { color: GRID_COLOR },
+              border: { color: 'rgba(244, 241, 235, 0.1)' }
+            },
+            y: {
+              grid: { color: GRID_COLOR },
+              border: { color: 'rgba(244, 241, 235, 0.1)' },
+              ticks: {
+                callback: function(v) { return v.toFixed(1) + (yTickSuffix || ''); }
+              }
+            }
+          },
+          plugins: {
+            tooltip: {
+              callbacks: {
+                title: function(items) {
+                  if (!items.length) return '';
+                  var d = new Date(items[0].parsed.x);
+                  return MONTHS[d.getMonth()] + ' ' + d.getFullYear();
+                },
+                label: function(item) {
+                  return ' ' + item.parsed.y.toFixed(2) + '%';
+                }
+              }
+            }
+          }
+        }
+      };
+    }
+
+    function updateLatest(valueId, dateId, data, formatFn, decimals) {
+      var last = data[data.length - 1];
+      var el = document.getElementById(valueId);
+      var dl = document.getElementById(dateId);
+      if (el) el.textContent = last.value.toFixed(decimals !== undefined ? decimals : 2) + '%';
+      if (dl) dl.textContent = (formatFn || formatDate)(last.date);
+    }
+
+    function showError(valueId, dateId) {
+      var el = document.getElementById(valueId);
+      var dl = document.getElementById(dateId);
+      if (el) el.textContent = 'N/A';
+      if (dl) dl.textContent = 'Data unavailable';
+    }
+
+    function renderRateChart(data) {
+      var cfg = baseChartConfig('chart-rate', data, HIGHLIGHT, '%');
+      cfg.data.datasets[0].label = 'Policy Rate';
+      cfg.data.datasets[0].fill = false;
+
+      // BoC nominal neutral rate (R*) estimates — step function
+      // Sources: BoC Discussion Papers, Staff Analytical Notes, MPRs
+      var neutralRevisions = [
+        { date: '2014-09-01', low: 3.00, high: 4.00 },
+        { date: '2017-10-01', low: 2.50, high: 3.50 },
+        { date: '2019-04-01', low: 2.25, high: 3.25 },
+        { date: '2020-04-01', low: 1.75, high: 2.75 },
+        { date: '2022-04-01', low: 2.00, high: 3.00 },
+        { date: '2024-04-01', low: 2.25, high: 3.25 }
+      ];
+
+      // Build step-function data points for the band
+      var neutralLow = [], neutralHigh = [];
+      for (var i = 0; i < neutralRevisions.length; i++) {
+        var r = neutralRevisions[i];
+        var nextDate = (i < neutralRevisions.length - 1) ? neutralRevisions[i + 1].date : data[data.length - 1].date;
+        neutralLow.push({ x: r.date, y: r.low });
+        neutralLow.push({ x: nextDate, y: r.low });
+        neutralHigh.push({ x: r.date, y: r.high });
+        neutralHigh.push({ x: nextDate, y: r.high });
+      }
+
+      // Neutral rate band (filled area)
+      cfg.data.datasets.push({
+        label: 'Neutral Rate Range',
+        data: neutralHigh,
+        borderColor: 'transparent',
+        backgroundColor: 'rgba(139, 180, 160, 0.12)',
+        pointRadius: 0,
+        pointHoverRadius: 0,
+        fill: '+1',
+        borderWidth: 0,
+        tension: 0,
+        order: 3
+      });
+      cfg.data.datasets.push({
+        label: '_neutralLow',
+        data: neutralLow,
+        borderColor: 'rgba(139, 180, 160, 0.3)',
+        borderDash: [4, 4],
+        borderWidth: 1,
+        pointRadius: 0,
+        pointHoverRadius: 0,
+        fill: false,
+        tension: 0,
+        order: 3
+      });
+      // Upper bound dashed line
+      cfg.data.datasets.push({
+        label: '_neutralHigh',
+        data: neutralHigh,
+        borderColor: 'rgba(139, 180, 160, 0.3)',
+        borderDash: [4, 4],
+        borderWidth: 1,
+        pointRadius: 0,
+        pointHoverRadius: 0,
+        fill: false,
+        tension: 0,
+        order: 3
+      });
+
+      cfg.options.plugins.legend = {
+        display: true,
+        labels: {
+          color: 'rgba(244, 241, 235, 0.5)',
+          font: { size: 10 },
+          boxWidth: 20,
+          boxHeight: 2,
+          padding: 12,
+          filter: function(item) {
+            return item.text.charAt(0) !== '_';
+          },
+          sort: function(a, b) {
+            var order = ['Policy Rate', 'Neutral Rate Range'];
+            return order.indexOf(a.text) - order.indexOf(b.text);
+          }
+        }
+      };
+
+      cfg.options.plugins.tooltip.callbacks.label = function(item) {
+        if (item.dataset.label.charAt(0) === '_') return null;
+        if (item.dataset.label === 'Neutral Rate Range') return null;
+        return ' ' + item.parsed.y.toFixed(2) + '%';
+      };
+
+      new Chart(document.getElementById('chart-rate'), cfg);
+      updateLatest('rate-latest', 'rate-date', data, formatDate, 2);
+    }
+
+    function renderCpiChart(bocCpi) {
+      var data = bocCpi.total;
+      var TRIM_COLOR = 'rgb(139, 180, 160)';
+      var MEDIAN_COLOR = 'rgb(160, 148, 200)';
+      var cfg = baseChartConfig('chart-cpi', data, HIGHLIGHT, '%');
+      cfg.data.datasets[0].label = 'Total CPI';
+      cfg.data.datasets[0].fill = false;
+      cfg.data.datasets[0].order = 2;
+
+      // 1–3% target band (BoC control range) — span full x-axis
+      var bandEndpoints = [{ x: '2005-01-01' }, { x: data[data.length - 1].date }];
+      cfg.data.datasets.push({
+        label: 'Target Range',
+        data: bandEndpoints.map(function(p) { return { x: p.x, y: 3 }; }),
+        borderColor: 'transparent',
+        backgroundColor: 'rgba(196, 112, 95, 0.08)',
+        pointRadius: 0,
+        pointHoverRadius: 0,
+        fill: { above: 'rgba(196, 112, 95, 0.08)', below: 'rgba(196, 112, 95, 0.08)', target: { value: 1 } },
+        borderWidth: 0,
+        order: 5
+      });
+      // Lower bound
+      cfg.data.datasets.push({
+        label: '_lower',
+        data: bandEndpoints.map(function(p) { return { x: p.x, y: 1 }; }),
+        borderColor: 'rgba(196, 112, 95, 0.25)',
+        borderDash: [4, 4],
+        borderWidth: 1,
+        pointRadius: 0,
+        pointHoverRadius: 0,
+        fill: false,
+        order: 5
+      });
+      // Upper bound
+      cfg.data.datasets.push({
+        label: '_upper',
+        data: bandEndpoints.map(function(p) { return { x: p.x, y: 3 }; }),
+        borderColor: 'rgba(196, 112, 95, 0.25)',
+        borderDash: [4, 4],
+        borderWidth: 1,
+        pointRadius: 0,
+        pointHoverRadius: 0,
+        fill: false,
+        order: 5
+      });
+
+      // CPI-trim
+      if (bocCpi.trim.length) {
+        cfg.data.datasets.push({
+          label: 'CPI-trim',
+          data: bocCpi.trim.map(function(d) { return { x: d.date, y: d.value }; }),
+          borderColor: TRIM_COLOR,
+          backgroundColor: 'transparent',
+          fill: false,
+          borderWidth: 1.5,
+          pointRadius: 0,
+          pointHoverRadius: 4,
+          pointHoverBackgroundColor: TRIM_COLOR,
+          pointHoverBorderColor: '#0a0f1a',
+          order: 3
+        });
+      }
+      // CPI-median
+      if (bocCpi.median.length) {
+        cfg.data.datasets.push({
+          label: 'CPI-median',
+          data: bocCpi.median.map(function(d) { return { x: d.date, y: d.value }; }),
+          borderColor: MEDIAN_COLOR,
+          backgroundColor: 'transparent',
+          fill: false,
+          borderWidth: 1.5,
+          pointRadius: 0,
+          pointHoverRadius: 4,
+          pointHoverBackgroundColor: MEDIAN_COLOR,
+          pointHoverBorderColor: '#0a0f1a',
+          order: 4
+        });
+      }
+
+      // Legend: Target Range, Total CPI, CPI-trim, CPI-median
+      var legendOrder = ['Target Range', 'Total CPI', 'CPI-trim', 'CPI-median'];
+      cfg.options.plugins.legend = {
+        display: true,
+        labels: {
+          color: 'rgba(244, 241, 235, 0.5)',
+          font: { size: 10 },
+          boxWidth: 20,
+          boxHeight: 2,
+          usePointStyle: false,
+          padding: 12,
+          filter: function(item) {
+            return item.text.charAt(0) !== '_';
+          },
+          sort: function(a, b) {
+            var ai = legendOrder.indexOf(a.text);
+            var bi = legendOrder.indexOf(b.text);
+            if (ai === -1) ai = 999;
+            if (bi === -1) bi = 999;
+            return ai - bi;
+          }
+        }
+      };
+
+      // Tooltip: show label names
+      cfg.options.plugins.tooltip.callbacks.label = function(item) {
+        if (item.dataset.label.charAt(0) === '_') return null;
+        if (item.dataset.label === 'Target Range') return null;
+        return ' ' + item.dataset.label + ': ' + item.parsed.y.toFixed(2) + '%';
+      };
+
+      new Chart(document.getElementById('chart-cpi'), cfg);
+      updateLatest('cpi-latest', 'cpi-date', data, formatDate, 1);
+    }
+
+    function renderUnempChart(data) {
+      var cfg = baseChartConfig('chart-unemp', data, ACCENT_LIGHT, '%');
+      new Chart(document.getElementById('chart-unemp'), cfg);
+      updateLatest('unemp-latest', 'unemp-date', data, formatDate, 1);
+    }
+
+    function renderGdpChart(data) {
+      var colors = data.map(function(d) {
+        return d.value >= 0 ? 'rgba(232, 200, 122, 0.75)' : 'rgba(196, 112, 95, 0.75)';
+      });
+      var borderColors = data.map(function(d) {
+        return d.value >= 0 ? 'rgb(232, 200, 122)' : 'rgb(196, 112, 95)';
+      });
+      new Chart(document.getElementById('chart-gdp'), {
+        type: 'bar',
+        data: {
+          datasets: [{
+            data: data.map(function(d) { return { x: d.date, y: d.value }; }),
+            backgroundColor: colors,
+            borderColor: borderColors,
+            borderWidth: 1,
+            borderRadius: 2
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          interaction: { mode: 'index', intersect: false },
+          scales: {
+            x: {
+              type: 'time',
+              time: { unit: 'year', displayFormats: { year: 'yyyy' } },
+              grid: { color: GRID_COLOR },
+              border: { color: 'rgba(244, 241, 235, 0.1)' }
+            },
+            y: {
+              grid: { color: GRID_COLOR },
+              border: { color: 'rgba(244, 241, 235, 0.1)' },
+              ticks: {
+                callback: function(v) { return v.toFixed(1) + '%'; }
+              }
+            }
+          },
+          plugins: {
+            tooltip: {
+              callbacks: {
+                title: function(items) {
+                  if (!items.length) return '';
+                  var d = new Date(items[0].parsed.x);
+                  var q = Math.floor(d.getMonth() / 3) + 1;
+                  return 'Q' + q + ' ' + d.getFullYear();
+                },
+                label: function(item) {
+                  return ' ' + item.parsed.y.toFixed(2) + '%';
+                }
+              }
+            }
+          }
+        }
+      });
+      updateLatest('gdp-latest', 'gdp-date', data, formatQuarter, 1);
+    }
+
+    // --- Initialize ---
+
+    Promise.allSettled([
+      fetchPolicyRate(),
+      fetchBocCpi(),
+      fetchStatCan(2062815, 240),
+      fetchStatCan(62305752, 84)
+    ]).then(function(results) {
+      if (results[0].status === 'fulfilled') {
+        renderRateChart(results[0].value);
+      } else { showError('rate-latest', 'rate-date'); }
+
+      if (results[1].status === 'fulfilled') {
+        renderCpiChart(results[1].value);
+      } else { showError('cpi-latest', 'cpi-date'); }
+
+      if (results[2].status === 'fulfilled') {
+        renderUnempChart(results[2].value);
+      } else { showError('unemp-latest', 'unemp-date'); }
+
+      if (results[3].status === 'fulfilled') {
+        renderGdpChart(computeGrowth(results[3].value, 1).filter(function(d) { return d.date >= CHART_START_DATE; }));
+      } else { showError('gdp-latest', 'gdp-date'); }
+    });
+  })();
+  </script>
+
+</body>
+</html>
